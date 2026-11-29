@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  26 OCT 2026 16:10
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025/nixos.org) (preloaded format=xelatex 1980.1.1)  29 NOV 2026 14:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -17,15 +17,15 @@ Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
 ex/base/bk11.clo
 File: bk11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count275
-\c@chapter=\count276
-\c@section=\count277
-\c@subsection=\count278
-\c@subsubsection=\count279
-\c@paragraph=\count280
-\c@subparagraph=\count281
-\c@figure=\count282
-\c@table=\count283
+\c@part=\count271
+\c@chapter=\count272
+\c@section=\count273
+\c@subsection=\count274
+\c@subsubsection=\count275
+\c@paragraph=\count276
+\c@subparagraph=\count277
+\c@figure=\count278
+\c@table=\count279
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen148
@@ -35,6 +35,10 @@ ex/base/inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks17
 \inpenc@posthook=\toks18
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/setspace/setspace.sty
@@ -57,9 +61,9 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 eric/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-\Gm@cnth=\count284
-\Gm@cntv=\count285
-\c@Gm@tempcnt=\count286
+\Gm@cnth=\count280
+\Gm@cntv=\count281
+\c@Gm@tempcnt=\count282
 \Gm@bindingoffset=\dimen149
 \Gm@wd@mp=\dimen150
 \Gm@odd@mp=\dimen151
@@ -116,14 +120,14 @@ Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 ex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count287
+\inf@bad=\count283
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count288
-\leftroot@=\count289
+\uproot@=\count284
+\leftroot@=\count285
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count290
-\DOTSCASE@=\count291
+\classnum@=\count286
+\DOTSCASE@=\count287
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -136,20 +140,20 @@ LaTeX Info: Redefining \Bigg on input line 724.
 \big@size=\dimen159
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count292
+\macc@depth=\count288
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count293
+\c@MaxMatrixCols=\count289
 \dotsspace@=\muskip17
-\c@parentequation=\count294
-\dspbrk@lvl=\count295
+\c@parentequation=\count290
+\dspbrk@lvl=\count291
 \tag@help=\toks23
-\row@=\count296
-\column@=\count297
-\maxfields@=\count298
+\row@=\count292
+\column@=\count293
+\maxfields@=\count294
 \andhelp@=\toks24
 \eqnshift@=\dimen160
 \alignsep@=\dimen161
@@ -209,22 +213,22 @@ Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
-\calc@Acount=\count299
-\calc@Bcount=\count300
+\calc@Acount=\count295
+\calc@Bcount=\count296
 \calc@Adimen=\dimen169
 \calc@Bdimen=\dimen170
 \calc@Askip=\skip71
 \calc@Bskip=\skip72
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
-\calc@Ccount=\count301
+\calc@Ccount=\count297
 \calc@Cskip=\skip73
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/mathtools/mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
-\g_MT_multlinerow_int=\count302
+\g_MT_multlinerow_int=\count298
 \l_MT_multwidth_dim=\dimen171
 \origjot=\skip74
 \l_MT_shortvdotswithinadjustabove_dim=\dimen172
@@ -236,8 +240,8 @@ Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 \xmathstrut@box=\box55
 \xmathstrut@dim=\dimen178
 )
-\c@example=\count303
-\c@theorem=\count304
+\c@example=\count299
+\c@theorem=\count300
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/caption/caption.sty
@@ -256,8 +260,8 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen186
 Package caption Info: Standard document class detected.
 )
-\c@caption@flags=\count305
-\c@continuedfloat=\count306
+\c@caption@flags=\count301
+\c@continuedfloat=\count302
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/graphics/graphicx.sty
@@ -275,11 +279,11 @@ Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 ex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: pdftex.def on input line 106.
+Package graphics Info: Driver file: xetex.def on input line 106.
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/graphics-def/pdftex.def
-File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+ex/graphics-def/xetex.def
+File: xetex.def 2022/09/22 v5.0n Graphics/color driver for xetex
 ))
 \Gin@req@height=\dimen187
 \Gin@req@width=\dimen188
@@ -318,23 +322,17 @@ Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
-Package pdftexcmds Info: \pdfdraftmode found.
+Package pdftexcmds Info: \pdfdraftmode not found.
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-Package grfext Info: Graphics extension search list:
-(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
-G,.JBIG2,.JB2,.eps]
-(grfext)             \AppendGraphicsExtensions on input line 504.
 
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
-e
-)))
+
+Package epstopdf Warning: Drivers other than `pdftex' and `luatex' are not supp
+orted.
+
+))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
@@ -348,12 +346,12 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen196
 \cmidrulekern=\dimen197
 \defaultaddspace=\dimen198
-\@cmidla=\count307
-\@cmidlb=\count308
+\@cmidla=\count303
+\@cmidlb=\count304
 \@aboverulesep=\dimen199
 \@belowrulesep=\dimen256
-\@thisruleclass=\count309
-\@lastruleclass=\count310
+\@thisruleclass=\count305
+\@lastruleclass=\count306
 \@thisrulewidth=\dimen257
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
@@ -364,7 +362,7 @@ Package: rotating 2025/01/14 v2.16e rotated objects in LaTeX
 ex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
-\c@r@tfl@t=\count311
+\c@r@tfl@t=\count307
 \rotFPtop=\skip75
 \rotFPbot=\skip76
 \rot@float@box=\box56
@@ -372,17 +370,17 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/listings/listings.sty
-\lst@mode=\count312
+\lst@mode=\count308
 \lst@gtempboxa=\box57
 \lst@token=\toks35
-\lst@length=\count313
+\lst@length=\count309
 \lst@currlwidth=\dimen258
-\lst@column=\count314
-\lst@pos=\count315
+\lst@column=\count310
+\lst@pos=\count311
 \lst@lostspace=\dimen259
 \lst@width=\dimen260
-\lst@newlines=\count316
-\lst@lineno=\count317
+\lst@newlines=\count312
+\lst@lineno=\count313
 \lst@maxwidth=\dimen261
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
@@ -392,8 +390,8 @@ File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/listings/lstmisc.sty
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
-\c@lstnumber=\count318
-\lst@skipnumbers=\count319
+\c@lstnumber=\count314
+\lst@skipnumbers=\count315
 \lst@framebox=\box58
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
@@ -426,12 +424,12 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 eric/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count320
+\c@section@level=\count316
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count321
+\etb@tempcnta=\count317
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/stringenc/stringenc.sty
@@ -439,26 +437,22 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
 \@linkdim=\dimen262
-\Hy@linkcounter=\count322
-\Hy@pagecounter=\count323
+\Hy@linkcounter=\count318
+\Hy@pagecounter=\count319
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/hyperref/pd1enc.def
 File: pd1enc.def 2025-06-21 v7.01n Hyperref: PDFDocEncoding definition (HO)
-Now handling font encoding PD1 ...
-... no UTF-8 mapping file for font encoding PD1
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count324
+\Hy@SavedSpaceFactor=\count320
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/hyperref/puenc.def
 File: puenc.def 2025-06-21 v7.01n Hyperref: PDF Unicode definition (HO)
-Now handling font encoding PU ...
-... no UTF-8 mapping file for font encoding PU
 )
 Package hyperref Info: Option `bookmarks' set `true' on input line 4052.
 Package hyperref Info: Option `bookmarksopen' set `true' on input line 4052.
@@ -475,7 +469,7 @@ Package hyperref Info: Plain pages OFF on input line 4196.
 Package hyperref Info: Backreferencing OFF on input line 4201.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
-\c@Hy@tempcnt=\count325
+\c@Hy@tempcnt=\count321
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/url/url.sty
@@ -494,7 +488,7 @@ eric/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count326
+\Fld@menulength=\count322
 \Field@Width=\dimen264
 \Fld@charsize=\dimen265
 Package hyperref Info: Hyper figures OFF on input line 6066.
@@ -504,17 +498,20 @@ Package hyperref Info: backreferencing OFF on input line 6081.
 Package hyperref Info: Link coloring ON on input line 6084.
 Package hyperref Info: Link coloring with OCG OFF on input line 6091.
 Package hyperref Info: PDF/A mode OFF on input line 6096.
-\Hy@abspage=\count327
-\c@Item=\count328
-\c@Hfootnote=\count329
+\Hy@abspage=\count323
+\c@Item=\count324
+\c@Hfootnote=\count325
 )
-Package hyperref Info: Driver (autodetected): hpdftex.
+Package hyperref Info: Driver (autodetected): hxetex.
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/hyperref/hpdftex.def
-File: hpdftex.def 2025-06-21 v7.01n Hyperref driver for pdfTeX
-\Fld@listcount=\count330
-\c@bookmark@seq@number=\count331
+ex/hyperref/hxetex.def
+File: hxetex.def 2025-06-21 v7.01n Hyperref driver for XeTeX
+\pdfm@box=\box59
+\c@Hy@AnnotLevel=\count326
+\HyField@AnnotCount=\count327
+\Fld@listcount=\count328
+\c@bookmark@seq@number=\count329
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/rerunfilecheck/rerunfilecheck.sty
@@ -529,7 +526,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip77
 )
-\c@dummy=\count332
+\c@dummy=\count330
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/l3packages/xparse/xparse.sty
@@ -538,9 +535,11 @@ ex/l3kernel/expl3.sty
 Package: expl3 2025-06-09 L3 programming layer (loader) 
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/l3backend/l3backend-pdftex.def
-File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count333
+ex/l3backend/l3backend-xetex.def
+File: l3backend-xetex.def 2025-06-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count331
+\g__pdfannot_backend_int=\count332
+\g__pdfannot_backend_link_int=\count333
 ))
 Package: xparse 2024-08-16 L3 Experimental document command parser
 )
@@ -553,11 +552,11 @@ Package: longtable 2024-12-18 v4.23 Multi-page Table package (DPC)
 \LTpost=\skip81
 \LTchunksize=\count334
 \LTcapwidth=\dimen266
-\LT@head=\box59
-\LT@firsthead=\box60
-\LT@foot=\box61
-\LT@lastfoot=\box62
-\LT@gbox=\box63
+\LT@head=\box60
+\LT@firsthead=\box61
+\LT@foot=\box62
+\LT@lastfoot=\box63
+\LT@gbox=\box64
 \LT@cols=\count335
 \LT@rows=\count336
 \c@LT@tables=\count337
@@ -582,12 +581,11 @@ Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 ex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
-Package xcolor Info: Driver file: pdftex.def on input line 274.
+Package xcolor Info: Driver file: xetex.def on input line 274.
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
-Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
 Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
 Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
@@ -604,12 +602,12 @@ Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
 ex/tools/array.sty
 Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \col@sep=\dimen269
-\ar@mcellbox=\box64
+\ar@mcellbox=\box65
 \extrarowheight=\dimen270
 \NC@list=\toks37
 \extratabsurround=\skip82
 \backup@length=\skip83
-\ar@cellbox=\box65
+\ar@cellbox=\box66
 )
 \everycr=\toks38
 \minrowclearance=\skip84
@@ -620,17 +618,17 @@ Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \AM@fboxrule=\dimen273
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/pdfpages/pppdftex.def
-File: pppdftex.def 2025/03/12 v0.6f Pdfpages driver for pdfTeX (AM)
+ex/pdfpages/ppxetex.def
+File: ppxetex.def 2025/03/12 v0.6f Pdfpages driver for XeTeX (AM)
 )
 \pdfpages@includegraphics@status=\count340
-\AM@pagebox=\box66
+\AM@pagebox=\box67
 \AM@global@opts=\toks39
 \AM@pagecnt=\count341
 \AM@toc@title=\toks40
 \AM@lof@heading=\toks41
 \c@AM@survey=\count342
-\AM@templatesizebox=\box67
+\AM@templatesizebox=\box68
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/babel/babel.sty
@@ -655,7 +653,7 @@ on input line 2076.
 \l@unhyphenated=\language90
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
-eric/babel/txtbabel.def)
+eric/babel/xebabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count344
 
@@ -687,15 +685,101 @@ Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 (babel)             (\language22). Reported on input line 108.
 ))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/fancybox/fancybox.sty
+Package: fancybox 2010/05/15 1.4
+
+Style option: `fancybox' v1.4 <2010/05/15> (tvz)
+\@fancybox=\box69
+\shadowsize=\dimen275
+\@Sbox=\box70
+\do@VerbBox=\toks42
+\the@fancyput=\toks43
+\this@fancyput=\toks44
+\EndVerbatimTokens=\toks45
+\Verbatim@Outfile=\write3
+\Verbatim@Infile=\read3
+)
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/fvextra/fvextra.sty
+Package: fvextra 2025/05/29 v1.13.2 fvextra - extensions and patches for fancyv
+rb
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2024/01/20 4.5c verbatim text (tvz,hv)
+\FV@CodeLineNo=\count345
+\FV@InFile=\read4
+\FV@TabBox=\box71
+\c@FancyVerbLine=\count346
+\FV@StepNumber=\count347
+\FV@OutFile=\write4
+LaTeX Info: Redefining \UseVerb on input line 1229.
+)
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/upquote/upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+))
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/lineno/lineno.sty
+Package: lineno 2025/05/13 line numbers on paragraphs v5.5
+\linenopenalty=\count348
+\output=\toks46
+\linenoprevgraf=\count349
+\linenumbersep=\dimen276
+\linenumberwidth=\dimen277
+\c@linenumber=\count350
+\c@pagewiselinenumber=\count351
+\c@LN@truepage=\count352
+\c@internallinenumber=\count353
+\c@internallinenumbers=\count354
+\quotelinenumbersep=\dimen278
+\bframerule=\dimen279
+\bframesep=\dimen280
+\bframebox=\box72
+\@LN@amsmath@ams@eqpen=\count355
+)
+\c@FancyVerbWriteLine=\count356
+\c@FancyVerbBufferLine=\count357
+\c@FV@TrueTabGroupLevel=\count358
+\c@FV@TrueTabCounter=\count359
+\FV@TabBox@Group=\box73
+\FV@bgcolorstructbox=\box74
+\FV@TmpLength=\skip85
+\c@FV@HighlightLinesStart=\count360
+\c@FV@HighlightLinesStop=\count361
+\FV@LoopCount=\count362
+\FV@NCharsBox=\box75
+\FV@BreakIndent=\dimen281
+\FV@BreakIndentNChars=\count363
+\FV@BreakSymbolSepLeft=\dimen282
+\FV@BreakSymbolSepLeftNChars=\count364
+\FV@BreakSymbolSepRight=\dimen283
+\FV@BreakSymbolSepRightNChars=\count365
+\FV@BreakSymbolIndentLeft=\dimen284
+\FV@BreakSymbolIndentLeftNChars=\count366
+\FV@BreakSymbolIndentRight=\dimen285
+\FV@BreakSymbolIndentRightNChars=\count367
+\c@FancyVerbLineBreakLast=\count368
+\FV@LineBox=\box76
+\FV@LineIndentBox=\box77
+\c@FV@BreakBufferDepth=\count369
+\FV@LineWidth=\dimen286
+)
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/csquotes/csquotes.sty
 Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
-\csq@reset=\count345
-\csq@gtype=\count346
-\csq@glevel=\count347
-\csq@qlevel=\count348
-\csq@maxlvl=\count349
-\csq@tshold=\count350
-\csq@ltx@everypar=\toks42
+\csq@reset=\count370
+\csq@gtype=\count371
+\csq@glevel=\count372
+\csq@qlevel=\count373
+\csq@maxlvl=\count374
+\csq@tshold=\count375
+\csq@ltx@everypar=\toks47
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/csquotes/csquotes.def
@@ -713,10 +797,10 @@ Package csquotes Info: Enabling multilingual quotes.
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
-\bibhang=\skip85
-\bibsep=\skip86
+\bibhang=\skip86
+\bibsep=\skip87
 LaTeX Info: Redefining \cite on input line 694.
-\c@NAT@ctr=\count351
+\c@NAT@ctr=\count376
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/notoccite/notoccite.sty
@@ -725,19 +809,19 @@ Package: notoccite 2000/07/20
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count352
-\float@exts=\toks43
-\float@box=\box68
-\@float@everytoks=\toks44
-\@floatcapt=\box69
+\c@float@type=\count377
+\float@exts=\toks48
+\float@box=\box78
+\@float@everytoks=\toks49
+\@floatcapt=\box79
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/wrapfig/wrapfig.sty
-\wrapoverhang=\dimen275
-\WF@size=\dimen276
-\c@WF@wrappedlines=\count353
-\WF@box=\box70
-\WF@everypar=\toks45
+\wrapoverhang=\dimen287
+\WF@size=\dimen288
+\c@WF@wrappedlines=\count378
+\WF@box=\box80
+\WF@everypar=\toks50
 Package: wrapfig 2003/01/31  v 3.6
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
@@ -747,15 +831,15 @@ Package: placeins 2005/04/18  v 2.2
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/footmisc/footmisc.sty
 Package: footmisc 2025/05/09 v7.0b a miscellany of footnote facilities
-\FN@temptoken=\toks46
-\footnotemargin=\dimen277
+\FN@temptoken=\toks51
+\footnotemargin=\dimen289
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/bigfoot/perpage.sty
 Package: perpage 2014/10/25 2.0 Reset/sort counters per page
-\c@abspage=\count354
+\c@abspage=\count379
 )
-\c@pp@a@footnote=\count355
+\c@pp@a@footnote=\count380
 Package footmisc Info: Declaring symbol style bringhurst on input line 549.
 Package footmisc Info: Declaring symbol style chicago on input line 557.
 Package footmisc Info: Declaring symbol style wiley on input line 566.
@@ -800,9 +884,9 @@ ex/tools/shellesc.sty
 Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
 Package shellesc Info: Restricted shell escape enabled on input line 77.
 )
-\c@svg@param@lastpage=\count356
-\svg@box=\box71
-\c@svg@param@currpage=\count357
+\c@svg@param@lastpage=\count381
+\svg@box=\box81
+\c@svg@param@currpage=\count382
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/transparent/transparent.sty
@@ -813,23 +897,24 @@ ex/transparent/transparent-nometadata.sty
 Package: transparent-nometadata 2025-06-23 v1.6 Transparency via pdfTeX's color
  stack (HO)
 
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/auxhook/auxhook.sty
-Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
-)))
+
+Package transparent Warning: Loading aborted, because pdfTeX is not running in 
+PDF mode.
+
+))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/pgf/systemlayer/pgfsys.sty
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/pgf/utilities/pgfrcs.sty
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/utilities/pgfutil-common.tex
-\pgfutil@everybye=\toks47
-\pgfutil@tempdima=\dimen278
-\pgfutil@tempdimb=\dimen279
+\pgfutil@everybye=\toks52
+\pgfutil@tempdima=\dimen290
+\pgfutil@tempdimb=\dimen291
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/utilities/pgfutil-latex.def
-\pgfutil@abb=\box72
+\pgfutil@abb=\box82
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/utilities/pgfrcs.code.tex
@@ -843,53 +928,59 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/utilities/pgfkeys.code.tex
-\pgfkeys@pathtoks=\toks48
-\pgfkeys@temptoks=\toks49
+\pgfkeys@pathtoks=\toks53
+\pgfkeys@temptoks=\toks54
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/utilities/pgfkeyslibraryfiltered.code.tex
-\pgfkeys@tmptoks=\toks50
+\pgfkeys@tmptoks=\toks55
 ))
-\pgf@x=\dimen280
-\pgf@y=\dimen281
-\pgf@xa=\dimen282
-\pgf@ya=\dimen283
-\pgf@xb=\dimen284
-\pgf@yb=\dimen285
-\pgf@xc=\dimen286
-\pgf@yc=\dimen287
-\pgf@xd=\dimen288
-\pgf@yd=\dimen289
-\w@pgf@writea=\write3
-\r@pgf@reada=\read3
-\c@pgf@counta=\count358
-\c@pgf@countb=\count359
-\c@pgf@countc=\count360
-\c@pgf@countd=\count361
-\t@pgf@toka=\toks51
-\t@pgf@tokb=\toks52
-\t@pgf@tokc=\toks53
-\pgf@sys@id@count=\count362
+\pgf@x=\dimen292
+\pgf@y=\dimen293
+\pgf@xa=\dimen294
+\pgf@ya=\dimen295
+\pgf@xb=\dimen296
+\pgf@yb=\dimen297
+\pgf@xc=\dimen298
+\pgf@yc=\dimen299
+\pgf@xd=\dimen300
+\pgf@yd=\dimen301
+\w@pgf@writea=\write5
+\r@pgf@reada=\read5
+\c@pgf@counta=\count383
+\c@pgf@countb=\count384
+\c@pgf@countc=\count385
+\c@pgf@countd=\count386
+\t@pgf@toka=\toks56
+\t@pgf@tokb=\toks57
+\t@pgf@tokc=\toks58
+\pgf@sys@id@count=\count387
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
-Driver file for pgf: pgfsys-pdftex.def
+Driver file for pgf: pgfsys-xetex.def
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
-eric/pgf/systemlayer/pgfsys-pdftex.def
-File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+eric/pgf/systemlayer/pgfsys-xetex.def
+File: pgfsys-xetex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
+eric/pgf/systemlayer/pgfsys-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2023-01-15 v3.1.10 (3.1.10)
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/systemlayer/pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)
+\pgfsys@objnum=\count388
 )))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count363
-\pgfsyssoftpath@bigbuffer@items=\count364
+\pgfsyssoftpath@smallbuffer@items=\count389
+\pgfsyssoftpath@bigbuffer@items=\count390
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/systemlayer/pgfsysprotocol.code.tex
@@ -899,12 +990,15 @@ File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count365
+\c@subfigure=\count391
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count366
+\c@subtable=\count392
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/commath/commath.sty)
+ex/commath/commath.sty
+Invalid UTF-8 byte or sequence at line 6 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 9 replaced by U+FFFD.
+)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/braket/braket.sty)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
@@ -913,48 +1007,156 @@ Package: mathpazo 2020/03/25 PSNFSS-v9.3 Palatino w/ Pazo Math (D.Puga, WaS)
 \symupright=\mathgroup6
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/fontspec/fontspec.sty
+Package: fontspec 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTeX
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/fontspec/fontspec-xetex.sty
+Package: fontspec-xetex 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTe
+X
+\l__fontspec_script_int=\count393
+\l__fontspec_language_int=\count394
+\l__fontspec_strnum_int=\count395
+\l__fontspec_tmp_int=\count396
+\l__fontspec_tmpa_int=\count397
+\l__fontspec_tmpb_int=\count398
+\l__fontspec_tmpc_int=\count399
+\l__fontspec_em_int=\count400
+\l__fontspec_emdef_int=\count401
+\l__fontspec_strong_int=\count402
+\l__fontspec_strongdef_int=\count403
+\l__fontspec_tmpa_dim=\dimen302
+\l__fontspec_tmpb_dim=\dimen303
+\l__fontspec_tmpc_dim=\dimen304
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/base/fontenc.sty
+Package: fontenc 2024/12/21 v2.1c Standard LaTeX package
+)
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/fontspec/fontspec.cfg)))
+
+Package fontspec Info: 
+(fontspec)             Font family 'texgyrepagella(0)' created for font
+(fontspec)             'texgyrepagella' with options
+(fontspec)             [Ligatures=TeX,Extension=.otf,UprightFont=*-regular,Bold
+Font=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-regular.otf]/OT:script=latn;language
+=dflt;mapping=tex-text;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-regular.otf]/OT:script=latn;language
+=dflt;+smcp;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-bold.otf]/OT:script=latn;language=df
+lt;mapping=tex-text;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-bold.otf]/OT:script=latn;language=df
+lt;+smcp;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-italic.otf]/OT:script=latn;language=
+dflt;mapping=tex-text;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-italic.otf]/OT:script=latn;language=
+dflt;+smcp;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-bolditalic.otf]/OT:script=latn;langu
+age=dflt;mapping=tex-text;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"[texgyrepagella-bolditalic.otf]/OT:script=latn;langu
+age=dflt;+smcp;mapping=tex-text;"
+
+
+Package fontspec Info: 
+(fontspec)             Iosevka scale = 0.9019195365028151.
+
+
+Package fontspec Info: 
+(fontspec)             Iosevka scale = 0.9019195365028151.
+
+
+Package fontspec Info: 
+(fontspec)             Iosevka/B scale = 0.9019195365028151.
+
+
+Package fontspec Info: 
+(fontspec)             Iosevka/I scale = 0.9019195365028151.
+
+
+Package fontspec Info: 
+(fontspec)             Iosevka/BI scale = 0.9019195365028151.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'Iosevka(0)' created for font 'Iosevka'
+(fontspec)             with options
+(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=Word
+Space,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.9019195365028151]"Iosevka/OT:script=latn;languag
+e=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.9019195365028151]"Iosevka/B/OT:script=latn;langu
+age=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.9019195365028151]"Iosevka/I/OT:script=latn;langu
+age=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.9019195365028151]"Iosevka/BI/OT:script=latn;lang
+uage=dflt;"
+
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/siunitx/siunitx.sty
 Package: siunitx 2025-05-22 v3.4.12 A comprehensive (SI) units package
-\l__siunitx_number_uncert_offset_int=\count367
-\l__siunitx_number_exponent_fixed_int=\count368
-\l__siunitx_number_min_decimal_int=\count369
-\l__siunitx_number_min_integer_int=\count370
-\l__siunitx_number_round_precision_int=\count371
-\l__siunitx_number_lower_threshold_int=\count372
-\l__siunitx_number_upper_threshold_int=\count373
-\l__siunitx_number_group_first_int=\count374
-\l__siunitx_number_group_size_int=\count375
-\l__siunitx_number_group_minimum_int=\count376
-\l__siunitx_angle_tmp_dim=\dimen290
-\l__siunitx_angle_marker_box=\box73
-\l__siunitx_angle_unit_box=\box74
-\l__siunitx_compound_count_int=\count377
+\l__siunitx_number_uncert_offset_int=\count404
+\l__siunitx_number_exponent_fixed_int=\count405
+\l__siunitx_number_min_decimal_int=\count406
+\l__siunitx_number_min_integer_int=\count407
+\l__siunitx_number_round_precision_int=\count408
+\l__siunitx_number_lower_threshold_int=\count409
+\l__siunitx_number_upper_threshold_int=\count410
+\l__siunitx_number_group_first_int=\count411
+\l__siunitx_number_group_size_int=\count412
+\l__siunitx_number_group_minimum_int=\count413
+\l__siunitx_angle_tmp_dim=\dimen305
+\l__siunitx_angle_marker_box=\box83
+\l__siunitx_angle_unit_box=\box84
+\l__siunitx_compound_count_int=\count414
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/translations/translations.sty
 Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
  (CN)
 )
-\l__siunitx_table_tmp_box=\box75
-\l__siunitx_table_tmp_dim=\dimen291
-\l__siunitx_table_column_width_dim=\dimen292
-\l__siunitx_table_integer_box=\box76
-\l__siunitx_table_decimal_box=\box77
-\l__siunitx_table_uncert_box=\box78
-\l__siunitx_table_before_box=\box79
-\l__siunitx_table_after_box=\box80
-\l__siunitx_table_before_dim=\dimen293
-\l__siunitx_table_carry_dim=\dimen294
-\l__siunitx_unit_tmp_int=\count378
-\l__siunitx_unit_position_int=\count379
-\l__siunitx_unit_total_int=\count380
+\l__siunitx_table_tmp_box=\box85
+\l__siunitx_table_tmp_dim=\dimen306
+\l__siunitx_table_column_width_dim=\dimen307
+\l__siunitx_table_integer_box=\box86
+\l__siunitx_table_decimal_box=\box87
+\l__siunitx_table_uncert_box=\box88
+\l__siunitx_table_before_box=\box89
+\l__siunitx_table_after_box=\box90
+\l__siunitx_table_before_dim=\dimen308
+\l__siunitx_table_carry_dim=\dimen309
+\l__siunitx_unit_tmp_int=\count415
+\l__siunitx_unit_position_int=\count416
+\l__siunitx_unit_total_int=\count417
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/tools/verbatim.sty
 Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
-\every@verbatim=\toks54
-\verbatim@line=\toks55
-\verbatim@in@stream=\read4
+\every@verbatim=\toks59
+\verbatim@line=\toks60
+\verbatim@in@stream=\read6
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/epigraph/epigraph.sty
@@ -964,24 +1166,24 @@ Package: epigraph 2020/01/02 v1.5e typesetting epigraphs
 ex/nextpage/nextpage.sty
 Package: nextpage 2009/09/03 v1.1a additional page commands
 )
-\beforeepigraphskip=\skip87
-\afterepigraphskip=\skip88
-\epigraphwidth=\skip89
-\epigraphrule=\skip90
+\beforeepigraphskip=\skip88
+\afterepigraphskip=\skip89
+\epigraphwidth=\skip90
+\epigraphrule=\skip91
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/varwidth/varwidth.sty
 Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
-\@vwid@box=\box81
-\sift@deathcycles=\count381
-\@vwid@loff=\dimen295
-\@vwid@roff=\dimen296
+\@vwid@box=\box91
+\sift@deathcycles=\count418
+\@vwid@loff=\dimen310
+\@vwid@roff=\dimen311
 )
 ==> First Aid for varwidth.sty applied!
 (./epigraphoverload.tex
-\epi@textbox=\box82
-\epi@sourcebox=\box83
-\epi@finalwidth=\skip91
+\epi@textbox=\box92
+\epi@sourcebox=\box93
+\epi@finalwidth=\skip92
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/xargs/xargs.sty
@@ -995,80 +1197,96 @@ Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 eric/xkeyval/xkeyval.tex
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/xkeyval/xkvutils.tex
-\XKV@toks=\toks56
-\XKV@tempa@toks=\toks57
+\XKV@toks=\toks61
+\XKV@tempa@toks=\toks62
 )
-\XKV@depth=\count382
+\XKV@depth=\count419
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
-\xargs@max=\count383
-\xargs@toksa=\toks58
-\xargs@toksb=\toks59
+\xargs@max=\count420
+\xargs@toksa=\toks63
+\xargs@toksb=\toks64
+)
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/minted/minted.sty
+Package: minted 2025/05/14 v3.7.0 Yet another Pygments shim for LaTeX
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
+eric/catchfile/catchfile.sty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
+eric/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+))
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/latex2pydata/latex2pydata.sty
+Package: latex2pydata 2025/03/26 v0.6.0 latex2pydata - write data to file in Py
+thon literal format
+)
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/pgf/utilities/pgfkeys.sty
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
+eric/pgf/utilities/pgfkeys.code.tex))
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/pgfopts/pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks65
+\pgfopts@list@add@b@toks=\toks66
+)
+\c@minted@FancyVerbLineTemp=\count421
+\@float@every@listing=\toks67
+\c@listing=\count422
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/algorithmicx/algorithmicx.sty
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
 
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
-\c@ALG@line=\count384
-\c@ALG@rem=\count385
-\c@ALG@nested=\count386
-\ALG@tlm=\skip92
-\ALG@thistlm=\skip93
-\c@ALG@Lnr=\count387
-\c@ALG@blocknr=\count388
-\c@ALG@storecount=\count389
-\c@ALG@tmpcounter=\count390
-\ALG@tmplength=\skip94
+\c@ALG@line=\count423
+\c@ALG@rem=\count424
+\c@ALG@nested=\count425
+\ALG@tlm=\skip93
+\ALG@thistlm=\skip94
+\c@ALG@Lnr=\count426
+\c@ALG@blocknr=\count427
+\c@ALG@storecount=\count428
+\c@ALG@tmpcounter=\count429
+\ALG@tmplength=\skip95
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/hyperref/backref.sty
 Package: backref 2025-06-21 v1.45 Bibliographical back referencing
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 151.
-Package hyperref Info: Option `breaklinks' set `true' on input line 151.
-Package hyperref Info: Option `hypertexnames' set `true' on input line 151.
+Package hyperref Info: Option `colorlinks' set `true' on input line 190.
+Package hyperref Info: Option `breaklinks' set `true' on input line 190.
+Package hyperref Info: Option `hypertexnames' set `true' on input line 190.
 
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/fancybox/fancybox.sty
-Package: fancybox 2010/05/15 1.4
-
-Style option: `fancybox' v1.4 <2010/05/15> (tvz)
-\@fancybox=\box84
-\shadowsize=\dimen297
-\@Sbox=\box85
-\do@VerbBox=\toks60
-\the@fancyput=\toks61
-\this@fancyput=\toks62
-\EndVerbatimTokens=\toks63
-\Verbatim@Outfile=\write4
-\Verbatim@Infile=\read5
-)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/ragged2e/ragged2e.sty
 Package: ragged2e 2023/06/22 v3.6 ragged2e Package
-\CenteringLeftskip=\skip95
-\RaggedLeftLeftskip=\skip96
-\RaggedRightLeftskip=\skip97
-\CenteringRightskip=\skip98
-\RaggedLeftRightskip=\skip99
-\RaggedRightRightskip=\skip100
-\CenteringParfillskip=\skip101
-\RaggedLeftParfillskip=\skip102
-\RaggedRightParfillskip=\skip103
-\JustifyingParfillskip=\skip104
-\CenteringParindent=\skip105
-\RaggedLeftParindent=\skip106
-\RaggedRightParindent=\skip107
-\JustifyingParindent=\skip108
+\CenteringLeftskip=\skip96
+\RaggedLeftLeftskip=\skip97
+\RaggedRightLeftskip=\skip98
+\CenteringRightskip=\skip99
+\RaggedLeftRightskip=\skip100
+\RaggedRightRightskip=\skip101
+\CenteringParfillskip=\skip102
+\RaggedLeftParfillskip=\skip103
+\RaggedRightParfillskip=\skip104
+\JustifyingParfillskip=\skip105
+\CenteringParindent=\skip106
+\RaggedLeftParindent=\skip107
+\RaggedRightParindent=\skip108
+\JustifyingParindent=\skip109
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip109
-\multirow@cntb=\count391
-\multirow@dima=\skip110
-\bigstrutjot=\dimen298
+\multirow@colwidth=\skip110
+\multirow@cntb=\count430
+\multirow@dima=\skip111
+\bigstrutjot=\dimen312
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/todonotes/todonotes.sty
@@ -1093,12 +1311,12 @@ eric/pgf/math/pgfmath.code.tex
 eric/pgf/math/pgfmathutil.code.tex)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/math/pgfmathparser.code.tex
-\pgfmath@dimen=\dimen299
-\pgfmath@count=\count392
-\pgfmath@box=\box86
-\pgfmath@toks=\toks64
-\pgfmath@stack@operand=\toks65
-\pgfmath@stack@operation=\toks66
+\pgfmath@dimen=\dimen313
+\pgfmath@count=\count431
+\pgfmath@box=\box94
+\pgfmath@toks=\toks68
+\pgfmath@stack@operand=\toks69
+\pgfmath@stack@operation=\toks70
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/math/pgfmathfunctions.code.tex)
@@ -1122,59 +1340,59 @@ eric/pgf/math/pgfmathfunctions.integerarithmetics.code.tex)
 eric/pgf/math/pgfmathcalc.code.tex)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/math/pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count393
+\c@pgfmathroundto@lastzeros=\count432
 ))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/math/pgfint.code.tex)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@picminx=\dimen300
-\pgf@picmaxx=\dimen301
-\pgf@picminy=\dimen302
-\pgf@picmaxy=\dimen303
-\pgf@pathminx=\dimen304
-\pgf@pathmaxx=\dimen305
-\pgf@pathminy=\dimen306
-\pgf@pathmaxy=\dimen307
-\pgf@xx=\dimen308
-\pgf@xy=\dimen309
-\pgf@yx=\dimen310
-\pgf@yy=\dimen311
-\pgf@zx=\dimen312
-\pgf@zy=\dimen313
+\pgf@picminx=\dimen314
+\pgf@picmaxx=\dimen315
+\pgf@picminy=\dimen316
+\pgf@picmaxy=\dimen317
+\pgf@pathminx=\dimen318
+\pgf@pathmaxx=\dimen319
+\pgf@pathminy=\dimen320
+\pgf@pathmaxy=\dimen321
+\pgf@xx=\dimen322
+\pgf@xy=\dimen323
+\pgf@yx=\dimen324
+\pgf@yy=\dimen325
+\pgf@zx=\dimen326
+\pgf@zy=\dimen327
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@path@lastx=\dimen314
-\pgf@path@lasty=\dimen315
+\pgf@path@lastx=\dimen328
+\pgf@path@lasty=\dimen329
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@shorten@end@additional=\dimen316
-\pgf@shorten@start@additional=\dimen317
+\pgf@shorten@end@additional=\dimen330
+\pgf@shorten@start@additional=\dimen331
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfpic=\box87
-\pgf@hbox=\box88
-\pgf@layerbox@main=\box89
-\pgf@picture@serial@count=\count394
+\pgfpic=\box95
+\pgf@hbox=\box96
+\pgf@layerbox@main=\box97
+\pgf@picture@serial@count=\count433
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgflinewidth=\dimen318
+\pgflinewidth=\dimen332
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@pt@x=\dimen319
-\pgf@pt@y=\dimen320
-\pgf@pt@temp=\dimen321
+\pgf@pt@x=\dimen333
+\pgf@pt@y=\dimen334
+\pgf@pt@temp=\dimen335
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorequick.code.tex
@@ -1191,14 +1409,14 @@ File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowsep=\dimen322
+\pgfarrowsep=\dimen336
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@max=\dimen323
-\pgf@sys@shading@range@num=\count395
-\pgf@shadingcount=\count396
+\pgf@max=\dimen337
+\pgf@sys@shading@range@num=\count434
+\pgf@shadingcount=\count435
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcoreimage.code.tex
@@ -1207,7 +1425,7 @@ File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfexternal@startupbox=\box90
+\pgfexternal@startupbox=\box98
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/basiclayer/pgfcorelayers.code.tex
@@ -1228,7 +1446,7 @@ File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/modules/pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodeparttextbox=\box91
+\pgfnodeparttextbox=\box99
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/modules/pgfmoduleplot.code.tex
@@ -1237,8 +1455,8 @@ File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/pgf/compatibility/pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
-\pgf@nodesepstart=\dimen324
-\pgf@nodesepend=\dimen325
+\pgf@nodesepstart=\dimen338
+\pgf@nodesepend=\dimen339
 )
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/pgf/compatibility/pgfcomp-version-1-18.sty
@@ -1247,20 +1465,16 @@ Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/pgf/utilities/pgffor.sty
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/pgf/utilities/pgfkeys.sty
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
-eric/pgf/utilities/pgfkeys.code.tex))
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/pgf/math/pgfmath.sty
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/math/pgfmath.code.tex))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/utilities/pgffor.code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen326
-\pgffor@skip=\dimen327
-\pgffor@stack=\toks67
-\pgffor@toks=\toks68
+\pgffor@iter=\dimen340
+\pgffor@skip=\dimen341
+\pgffor@stack=\toks71
+\pgffor@toks=\toks72
 ))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/frontendlayer/tikz/tikz.code.tex
@@ -1269,34 +1483,34 @@ Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/libraries/pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count397
-\pgfplotmarksize=\dimen328
+\pgf@plot@mark@count=\count436
+\pgfplotmarksize=\dimen342
 )
-\tikz@lastx=\dimen329
-\tikz@lasty=\dimen330
-\tikz@lastxsaved=\dimen331
-\tikz@lastysaved=\dimen332
-\tikz@lastmovetox=\dimen333
-\tikz@lastmovetoy=\dimen334
-\tikzleveldistance=\dimen335
-\tikzsiblingdistance=\dimen336
-\tikz@figbox=\box92
-\tikz@figbox@bg=\box93
-\tikz@tempbox=\box94
-\tikz@tempbox@bg=\box95
-\tikztreelevel=\count398
-\tikznumberofchildren=\count399
-\tikznumberofcurrentchild=\count400
-\tikz@fig@count=\count401
+\tikz@lastx=\dimen343
+\tikz@lasty=\dimen344
+\tikz@lastxsaved=\dimen345
+\tikz@lastysaved=\dimen346
+\tikz@lastmovetox=\dimen347
+\tikz@lastmovetoy=\dimen348
+\tikzleveldistance=\dimen349
+\tikzsiblingdistance=\dimen350
+\tikz@figbox=\box100
+\tikz@figbox@bg=\box101
+\tikz@tempbox=\box102
+\tikz@tempbox@bg=\box103
+\tikztreelevel=\count437
+\tikznumberofchildren=\count438
+\tikznumberofcurrentchild=\count439
+\tikz@fig@count=\count440
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count402
-\pgfmatrixcurrentcolumn=\count403
-\pgf@matrix@numberofcolumns=\count404
+\pgfmatrixcurrentrow=\count441
+\pgfmatrixcurrentcolumn=\count442
+\pgf@matrix@numberofcolumns=\count443
 )
-\tikz@expandcount=\count405
+\tikz@expandcount=\count444
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/gen
 eric/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
@@ -1306,18 +1520,12 @@ File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 eric/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-\c@@todonotes@numberoftodonotes=\count406
+\c@@todonotes@numberoftodonotes=\count445
 ))
 (./vars.tex)
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
-LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 3
-5.
-
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
-ex/psnfss/ot1ppl.fd
-File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
-) (./main.aux
+ (./main.aux
 Package babel Info: 'portuguese' activates 'portuges' shorthands.
 (babel)             Reported  on input line 15.
 )
@@ -1333,6 +1541,8 @@ LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 35.
 LaTeX Font Info:    ... okay on input line 35.
 LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 35.
 LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
 LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 35.
 LaTeX Font Info:    ... okay on input line 35.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 35.
@@ -1343,9 +1553,9 @@ LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 35.
 LaTeX Font Info:    ... okay on input line 35.
 
 *geometry* driver: auto-detecting
-*geometry* detected driver: pdftex
+*geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
-* driver: pdftex
+* driver: xetex
 * paper: a4paper
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
@@ -1390,27 +1600,11 @@ Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 Package caption Info: rotating package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
-
-(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/con
-text/base/mkii/supp-pdf.mkii
-[Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count407
-\scratchdimen=\dimen337
-\scratchbox=\box96
-\nofMPsegments=\count408
-\nofMParguments=\count409
-\everyMPshowfont=\toks69
-\MPscratchCnt=\count410
-\MPscratchDim=\dimen338
-\MPnumerator=\count411
-\makeMPintoPDFobject=\count412
-\everyMPtoPDFconversion=\toks70
-)
-\c@lstlisting=\count413
+\c@lstlisting=\count446
 Package hyperref Info: Link coloring ON on input line 35.
  (./main.out) (./main.out)
-\@outlinefile=\write5
-\openout5 = `main.out'.
+\@outlinefile=\write6
+\openout6 = `main.out'.
 
 
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
@@ -1426,7 +1620,8 @@ F (HO)
 ex/graphics/lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
-Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
+
 ))
 (/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
 ex/translations/translations-basic-dictionary-english.trsl
@@ -1438,72 +1633,45 @@ or `english'. on input line 35.
 Package translations Info: no dictionary file `translations-basic-dictionary-po
 rtuges.trsl' found. on input line 35.
 Package backref Info: ** backref set up for natbib ** on input line 35.
-<Front/main.pdf, id=171, 597.51233pt x 845.0471pt>
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf>
-Package pdftex.def Info: Front/main.pdf  used on input line 42.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
-<Front/main.pdf, id=173, page=1, 597.51233pt x 845.0471pt>
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 1>
-Package pdftex.def Info: Front/main.pdf , page1 used on input line 42.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 1>
-Package pdftex.def Info: Front/main.pdf , page1 used on input line 42.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 1>
-Package pdftex.def Info: Front/main.pdf , page1 used on input line 42.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 1>
-Package pdftex.def Info: Front/main.pdf , page1 used on input line 42.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 
 
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 1>
-Package pdftex.def Info: Front/main.pdf , page1 used on input line 42.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 [1
 
 
- <./Front/main.pdf>]
+]
 
 [2
 
 ]
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf>
-Package pdftex.def Info: Front/main.pdf  used on input line 44.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
-<Front/main.pdf, id=200, page=2, 597.51233pt x 845.0471pt>
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 2>
-Package pdftex.def Info: Front/main.pdf , page2 used on input line 44.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 2>
-Package pdftex.def Info: Front/main.pdf , page2 used on input line 44.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 2>
-Package pdftex.def Info: Front/main.pdf , page2 used on input line 44.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 2>
-Package pdftex.def Info: Front/main.pdf , page2 used on input line 44.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 
 
 File: Front/main.pdf Graphic file (type pdf)
 <use Front/main.pdf, page 2>
-Package pdftex.def Info: Front/main.pdf , page2 used on input line 44.
-(pdftex.def)             Requested size: 597.51086pt x 845.04504pt.
 [3
 
- <./Front/main.pdf>]
+]
 
 [4
 
@@ -1512,9 +1680,7 @@ Package pdftex.def Info: Front/main.pdf , page2 used on input line 44.
 [1
 
 
-{/nix/store/fp5wh0d93yyhil3vdib8falg9sv31isx-texlive-2025-env/share/texmf-var/f
-onts/map/pdftex/updmap/pdftex.map}{/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-
-texlive-2025-env-texmfdist/fonts/enc/dvips/base/8r.enc}]
+]
 
 [2
 
@@ -1559,6 +1725,13 @@ texlive-2025-env-texmfdist/fonts/enc/dvips/base/8r.enc}]
  Contents
 -----------------------------------------------------
 (./main.toc
+LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 1
+3.
+
+(/nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/tex/lat
+ex/psnfss/ot1ppl.fd
+File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
+)
 LaTeX Font Info:    Trying to load font information for OML+zplm on input line 
 13.
 
@@ -1603,8 +1776,8 @@ File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
 [11
 
 ])
-\tf@toc=\write6
-\openout6 = `main.toc'.
+\tf@toc=\write7
+\openout7 = `main.toc'.
 
 
 
@@ -1613,8 +1786,8 @@ File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
  List of Figures
 -----------------------------------------------------
 (./main.lof)
-\tf@lof=\write7
-\openout7 = `main.lof'.
+\tf@lof=\write8
+\openout8 = `main.lof'.
 
 
 
@@ -1693,8 +1866,8 @@ Appendix A.
 [16
 
 ] (./main.bbl (./main.brf)
-\tf@brf=\write8
-\openout8 = `main.brf'.
+\tf@brf=\write9
+\openout9 = `main.brf'.
 
 
 
@@ -1704,7 +1877,11 @@ Package natbib Warning: Empty `thebibliography' environment on input line 25.
 
 [17
 
-] (./main.aux)
+]
+runsystem(latexminted cleantemp  --timestamp 19800101000000Z FAD58DE7366495DB46
+50CFEFAC2FCD61)...executed safely (allowed).
+
+ (./main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
@@ -1715,22 +1892,12 @@ Package rerunfilecheck Info: File `main.brf' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 35421 strings out of 467890
- 714965 string characters out of 5410143
- 1112676 words of memory out of 5000000
- 63221 multiletter control sequences out of 15000+600000
- 651095 words of font info for 94 fonts, out of 8000000 for 9000
- 1144 hyphenation exceptions out of 8191
- 108i,18n,109p,541b,1303s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/fonts
-/type1/urw/palatino/uplb8a.pfb></nix/store/mi5fmjw7y9wzf4i2y57hsn76ax9wsn2d-tex
-live-2025-env-texmfdist/fonts/type1/urw/palatino/uplr8a.pfb></nix/store/mi5fmjw
-7y9wzf4i2y57hsn76ax9wsn2d-texlive-2025-env-texmfdist/fonts/type1/urw/palatino/u
-plri8a.pfb>
-Output written on main.pdf (35 pages, 124844 bytes).
-PDF statistics:
- 430 PDF objects out of 1000 (max. 8388607)
- 370 compressed objects within 4 object streams
- 80 named destinations out of 1000 (max. 500000)
- 366 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 40953 strings out of 468531
+ 906140 string characters out of 5428489
+ 1448486 words of memory out of 5000000
+ 68578 multiletter control sequences out of 15000+600000
+ 634359 words of font info for 97 fonts, out of 8000000 for 9000
+ 1351 hyphenation exceptions out of 8191
+ 108i,18n,116p,541b,1226s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
+Output written on main.xdv (35 pages, 94356 bytes).

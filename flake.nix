@@ -73,8 +73,12 @@
           paper = pkgs.mkShell {
             buildInputs = [
               pkgs.texliveFull
+              pkgs.iosevka
               latex-packages
             ];
+            FONTCONFIG_FILE = pkgs.makeFontsConf {
+              fontDirectories = [ pkgs.iosevka ];
+            };
           };
         };
 

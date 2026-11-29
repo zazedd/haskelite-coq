@@ -24,6 +24,18 @@ And now edit at will!
 Also read the _Front/README.md_ for further info (or just open that folder on
 github and scroll down).
 
+### Building with Nix
+
+From the `paper` directory, run:
+
+```sh
+nix develop ..#paper --command latexmk -interaction=nonstopmode -halt-on-error main.tex
+```
+
+The local `.latexmkrc` selects XeLaTeX for OpenType fonts. Do not add `-pdf`,
+which selects pdfLaTeX instead. The Nix shell provides Iosevka for monospace
+text; code blocks use minted's Coq lexer and line numbers.
+
 ### Inkscape integration
 
 In the pre-compiled pdf you can see the use of the svg package. This package

@@ -20,6 +20,10 @@
 \hyphenation{Ju-py-ter}
 \hyphenation{Ma-the-ma-ti-ca}
 
+% fancybox must precede fvextra to preserve its verbatim internals.
+\usepackage{fancybox}
+% Load fvextra before csquotes, as required by minted's verbatim support.
+\usepackage{fvextra}
 % Inline quotes
 % added for \begin{displayquote}
 \usepackage[autostyle]{csquotes}
@@ -74,6 +78,16 @@
 \usepackage{commath} % Interesting macros
 \usepackage{braket} % Dirac bra-ket and set notations
 \usepackage{mathpazo} % Math font (palatino for Computer Modern on math)
+% XeLaTeX provides OpenType fonts; retain a Palatino-style text face.
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyrepagella}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+]
+\setmonofont{Iosevka}[Scale=MatchLowercase]
 \usepackage{mathtools} % Mathematical tools to use with amsmath
 \setstretch{1.5}
 % Math alphabet
@@ -107,7 +121,32 @@
 % Use more than one optional parameter in a new commands
 \usepackage{xargs}
 
-% Code listings
+% Syntax highlighting (provided by the flake's paper shell).
+\usepackage{minted}
+\setminted{
+    fontsize=\small,
+    linenos=true,
+    numbersep=8pt,
+    xleftmargin=2em,
+    breaklines=true,
+    autogobble=true
+}
+% The Coq lexer also recognizes tactic names in type signatures. In the
+% paper, constructor and pattern name syntax types, so render them as names.
+% Keep this override local to Coq listings; all other tokens retain their style.
+\newcommand{\coqIdentifierHighlighting}{%
+    \let\coqOriginalToken\PYG
+    \renewcommand{\PYG}[2]{%
+        \ifstrequal{##1}{k}{%
+            \ifstrequal{##2}{constructor}{\coqOriginalToken{n}{##2}}{%
+                \ifstrequal{##2}{pattern}{\coqOriginalToken{n}{##2}}{%
+                    \coqOriginalToken{##1}{##2}}}%
+        }{\coqOriginalToken{##1}{##2}}%
+    }%
+}
+\setminted[coq]{formatcom=\coqIdentifierHighlighting}
+
+% Legacy listings used by the chapter template.
 \usepackage{listings}
 % Colors for the listing
 \definecolor{dkgreen}{rgb}{0,0.6,0}
@@ -159,9 +198,6 @@
 % Interesting URL breakings
 \usepackage{url}
 \def\UrlBreaks{\do\/\do-\do\&\do.\do:}
-
-% Variants of \fbox and other games with boxes
-\usepackage{fancybox}
 
 % LaTeX default text is fully-justified, but often left-justified text may be a
 % more suitable format. This left-alignment can be easily accomplished by
