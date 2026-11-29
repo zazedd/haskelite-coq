@@ -1,5 +1,5 @@
 *.md
-writing/
+writing/*
 _minted*/
 *.minted
 *.xdv

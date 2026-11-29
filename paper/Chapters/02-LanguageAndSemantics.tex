@@ -1,23 +1,415 @@
 \chapter{The language and its semantics}
 \label{chap:semantics}
 
-% Use one small constructor-and-alternative example throughout this chapter.
-% Present the mathematical definitions before discussing their Coq encoding.
-
 \section{Expressions, patterns, and matchings}
-% Introduce the calculus and show how a Haskell definition becomes a matching.
-% Explain the normalized syntax required for sharing during lazy evaluation.
+\label{sec:syntax}
+
+Haskelite evaluates a subset of Haskell through a core language called $\lambda\mathrm{PMC}$, based on Kahl's pattern-matching calculus.
+The choice serves the interpreter's educational purpose: each displayed evaluation step should have an explanation in terms of the source
+equations. Keeping nested patterns and ordered alternatives in the core language preserves that
+connection~\cite[Section~2]{VasconcelosMarques2024}.
+
+The syntax has three mutually dependent categories: expressions $e$, patterns $p$, and matchings $m$. Let $x$ range over variables and $c$
+over constructor names. Before imposing the restrictions needed for sharing, the grammar is:
+\[
+\begin{aligned}
+e &::= x \mid e_1\,e_2 \mid \lambda m \mid c(e_1,\ldots,e_n) \\
+p &::= x \mid c(p_1,\ldots,p_n) \\
+m &::= \lceil e\rceil \mid \bot \mid p\Rightarrow m
+       \mid e\mathbin{\triangleleft}m \mid m_1\mid m_2
+       \mid m\;\mathbf{where}\;\mathit{binds} \\
+\mathit{binds} &::= \{x_1=e_1;\ldots;x_n=e_n\}.
+\end{aligned}
+\]
+Here $\bot$ denotes matching failure. Constructors are always saturated: $c(e_1,\ldots,e_n)$ contains all the fields required by $c$. A
+constructor used as a curried function can instead be expressed through a matching abstarction.
+
+Expressions contain the familiar variables and applications. The abstraction $\lambda m$ contains a matching, which specifies how to consume
+arguments and select a result. Ordinary lambda abstraction is a special case: $\lambda x.e$ becomes $\lambda(x\Rightarrow\lceil e\rceil)$.
+Patterns are variables or constructor patterns, and constructor patterns can be nested. A variable pattern accepts its argument without
+evaluating it. A constructor pattern requires enough evaluation to identify the argument's outer constructor, then matches the fields
+against the corresponding subpatterns.
+
+Matchings make the control flow of a set of equations explicit. The form $p\Rightarrow m$ expects an argument to match against $p$ before
+continuing with $m$. The form $e\mathbin{\triangleleft}m$ supplies an argument to a matching. An alternative $m_1\mid m_2$ tries $m_1$ first
+and proceeds to $m_2$ only if $m_1$ fails. Reaching $\lceil e\rceil$ selects the expression $e$ and discards the remaining alternatives.
+Selecting an expression does not require evaluating it: a later failure during expression evaluation does not reopen the choice.
+
+Consider the following definition from the Haskelite paper:
+\begin{minted}{haskell}
+isShort (x:y:ys) = False
+isShort ys       = True
+\end{minted}
+Using infix list notation, its translation is
+\[
+\mathit{isShort} = \lambda\bigl(
+  (x:(y:ys))\Rightarrow\lceil\mathsf{False}\rceil
+  \mid ys\Rightarrow\lceil\mathsf{True}\rceil
+\bigr).
+\]
+Each equation becomes one alternative, and the nested list pattern remains intact. The first alternative needs two list constructors to
+return $\mathsf{False}$. Encountering an empty list at either position makes the match fail, so the second alternative returns
+$\mathsf{True}$. Neither alternative demands the list elements. If evaluation diverges while looking for a required constructor, the whole
+match diverges. The evaluator cannot proceed to the next alternative.
+
+The remaining matching form, $m\;\mathbf{where}\;\mathit{binds}$, introduces possibly recursive local bindings. The bindings scope over the
+matching as well as their own right-hand sides. Placing local definitions at the matching level lets alternatives share a computation, for
+example when several guards use the same local variable. An expression-level binding can be encoded as
+\[
+\mathbf{let}\;\mathit{binds}\;\mathbf{in}\;e
+\;\equiv\;
+\lambda\bigl(\lceil e\rceil\;\mathbf{where}\;\mathit{binds}\bigr).
+\]
+
+Launchbury's normalization gives each function argument a name so that applying a function can reuse a heap binding instead of copying the
+argument expression~\cite[Sections~3.1--3.2]{Launchbury1993}. Haskelite applies the same restriction to constructor fields and to arguments
+supplied directly to matchings~\cite[Section~3.1]{VasconcelosMarques2024}:
+\[
+ e_1\,e_2\quad\longmapsto\quad e_1\,y,
+ \qquad
+ c(e_1,\ldots,e_n)\quad\longmapsto\quad c(y_1,\ldots,y_n),
+ \qquad
+ e\mathbin{\triangleleft}m\quad\longmapsto\quad
+ y\mathbin{\triangleleft}m.
+\]
+Each fresh variable is bound to the expression it replaces through a local binding. For example, $e_1\,e_2$ becomes
+$\mathbf{let}\;y=e_2\;\mathbf{in}\;e_1\,y$. The variable names a heap entry where evaluation can store its result. If several alternatives
+inspect the same argument, they use that entry and share the evaluated result. The restriction applies to expressions supplied as arguments.
+Nested constructor patterns remain unchanged.
 
 \section{Arity and weak-head normal forms}
-% Define matching arity, partial application, and weak-head normal forms.
-% Distinguish expression values from matching success and failure.
+\label{sec:arity-whnf}
+
+A matching abstraction can contain several argument patterns and can already have arguments supplied inside it. The outer $\lambda$ alone
+therefore does not tell us whether the expression is a function waiting for an argument or a computation ready to run. We use matching arity
+to make that distinction. Following the Haskelite paper~\cite[Section~3.2]{VasconcelosMarques2024}, let $\#m$ be the number of arguments
+still required by $m$:
+\[
+\begin{aligned}
+\#\lceil e\rceil &= 0 \\
+\#\bot &= 0 \\
+\#(p\Rightarrow m) &= 1+\#m \\
+\#(y\mathbin{\triangleleft}m) &= \max(0,\#m-1) \\
+\#(m_1\mid m_2) &= \#m_1
+    &&\text{if }\#m_1=\#m_2 \\
+\#(m\;\mathbf{where}\;\mathit{binds}) &= \#m.
+\end{aligned}
+\]
+Arity is a partial function. Both branches of an alternative must have defined, equal arities, and an undefined arity propagates through the
+enclosing matching forms. Requiring equal arities generalizes the Haskell requirement that equations for the same function have the same
+number of arguments. Local bindings do not change the number of arguments required.
+
+A pattern adds one to the arity, regardless of how many subpatterns it contains. For example, the pattern $(x:(y:ys))$ in $\mathit{isShort}$
+consumes one list argument. Both alternatives in its matching have arity one, so the whole matching also has arity one. Supplying a variable
+$z$ bound to the list reduces the arity to zero. We call a matching with arity zero saturated. Saturation describes the supply of arguments,
+without saying whether matching will succeed or which expression it will select.
+
+Argument supply cannot make the arity negative. A matching can receive more arguments than its patterns consume, since the expression it
+returns may itself be a function. Once the matching selects that expression, evaluation can apply the remaining arguments to it. Arity
+therefore counts the arguments needed to run the current matching, without inspecting the expression inside $\lceil e\rceil$.
+
+We can now specify where expression evaluation stops. An expression is in weak-head normal form, written $w$, when it is a constructor
+application or a matching abstraction whose matching has positive arity:
+\[
+\begin{aligned}
+w &::= c(y_1,\ldots,y_n) \\
+  &\phantom{{}::=}\mid \lambda m
+       \qquad\text{where }\#m>0.
+\end{aligned}
+\]
+A constructor exposes its outer shape without evaluating its fields. For example, $z:zs$ is in weak-head normal form even when the heap
+entries for $z$ and $zs$ contain unevaluated computations. Finding the first list constructor gives the evaluator enough information to
+begin matching the nested pattern in $\mathit{isShort}$. Inspecting the next constructor requires a separate evaluation of $zs$.
+
+Matching abstractions need more care. A partially applied abstraction such as
+\[
+\lambda\bigl(z\mathbin{\triangleleft}
+  (x\Rightarrow y\Rightarrow\lceil e\rceil)\bigr)
+\]
+has arity one and is already in weak-head normal form. Evaluation leaves the supplied argument in place until the remaining argument
+arrives. In contrast, $\lambda\lceil e\rceil$ has arity zero, so evaluation must continue with $e$. The positive-arity condition ensures
+that matching evaluation starts only when the matching is saturated.
+
+Expression evaluation and matching evaluation thus have different results. An expression evaluates to a weak-head normal form $w$. A
+matching evaluates to a result $\mu$ of one of the following forms:
+\[
+\mu ::= \lceil e\rceil \mid \bot.
+\]
+The successful result $\lceil e\rceil$ records a selected expression, which can still require evaluation. The result $\bot$ records a failed
+match and allows an enclosing alternative to try its next branch. Failure is not an expression value. In particular, $\lambda\bot$ has no
+successful expression evaluation, since its matching is saturated and cannot return an expression. The next section gives the two evaluation
+judgments and the rules that connect them.
 
 \section{Big-step evaluation}
-% Present the mutually dependent expression and matching judgments.
-% Explain heap updates, black-holing, and left-to-right alternatives through
-% the running example.
+\label{sec:big-step}
+
+The big-step semantics describes evaluation through two mutually dependent judgments, one for expressions and one for matchings. Both thread
+a heap through the computation, so a derivation records the result together with the work retained for later use. We follow the semantics
+of the Haskelite paper~\cite[Section~3.3]{VasconcelosMarques2024}, using the normalized syntax from Section~\ref{sec:syntax}.
+
+Following Launchbury~\cite[Section~3.2]{Launchbury1993}, the semantics makes sharing explicit in the heap. A variable's entry holds an
+unevaluated expression or the weak-head normal form that later demands reuse. Let $\Gamma$, $\Delta$, and $\Theta$ be finite maps from
+variables to expressions. We write $\Gamma[y\mapsto e]$ for extending or updating a heap at $y$. In a rule that removes an entry during evaluation,
+$\Gamma[y\mapsto e]$ denotes a heap whose remaining part $\Gamma$ does not contain $y$. The judgments are
+\[
+\begin{aligned}
+\Gamma;L;e &\Downarrow_{\mathrm E} \Delta;w, \\
+\Gamma;L;A;m &\Downarrow_{\mathrm M} \Delta;\mu.
+\end{aligned}
+\]
+The first evaluates $e$ to a weak-head normal form $w$. The second evaluates $m$ with a list $A$ of pending argument variables to a matching
+result $\mu$. In both cases, $\Gamma$ is the initial heap and $\Delta$ is the final heap. The set $L$ records the names of entries whose
+values are being computed. We write $[\,]$ for the empty argument list and $y:A$ for a list with first argument $y$ and remaining
+arguments $A$.
+
+Expression evaluation stops immediately at a weak-head normal form. A saturated matching abstraction instead evaluates its matching and,
+if successful, continues with the selected expression:
+\[
+\frac{w\text{ is in weak-head normal form}}
+     {\Gamma;L;w\Downarrow_{\mathrm E}\Gamma;w}
+\quad(\mathrm{Whnf})
+\]
+\[
+\frac{\#m=0 \qquad
+      \Gamma;L;[\,];m\Downarrow_{\mathrm M}\Delta;\lceil e\rceil \qquad
+      \Delta;L;e\Downarrow_{\mathrm E}\Theta;w}
+     {\Gamma;L;\lambda m\Downarrow_{\mathrm E}\Theta;w}
+\quad(\mathrm{Sat})
+\]
+If the matching returns $\bot$, the abstraction has no successful expression evaluation. Failure can select another branch only while an
+enclosing matching alternative is still available.
+
+Variable evaluation is where sharing takes effect:
+\[
+\frac{\Gamma;L\cup\{y\};e\Downarrow_{\mathrm E}\Delta;w}
+     {\Gamma[y\mapsto e];L;y\Downarrow_{\mathrm E}\Delta[y\mapsto w];w}
+\quad(\mathrm{Var})
+\qquad(y\notin L).
+\]
+The premise evaluates $e$ with the entry for $y$ removed. Removing the entry (usually called black-holing) prevents a recursive demand for
+$y$ from evaluating the same suspended computation again. If evaluation succeeds, the conclusion restores $y$ with its value $w$. Later
+uses of $y$ can reuse that value. The update applies to the final heap $\Delta$, since evaluating $e$ may also have updated other entries
+or allocated local bindings.
+
+Removing $y$ also makes the name look available to an allocator that checks only the heap. If a local definition allocated $y$ while the
+original entry was still being evaluated, the final update could overwrite the new binding. Sestoft's revision makes the missing names
+available in the current judgment~\cite[Section~2.4]{Sestoft1997}. Keeping $y$ in $L$ lets the allocator exclude that name without looking
+back through the derivation.
+
+Function application first evaluates the function, leaving the argument unevaluated:
+\[
+\frac{\Gamma;L;e\Downarrow_{\mathrm E}\Delta;\lambda m \qquad
+      \Delta;L;\lambda(y\mathbin{\triangleleft}m)\Downarrow_{\mathrm E}\Theta;w}
+     {\Gamma;L;e\,y\Downarrow_{\mathrm E}\Theta;w}
+\quad(\mathrm{App})
+\]
+Supplying $y$ may leave a positive-arity abstraction, which is already a value, or produce a saturated abstraction whose matching must run.
+Any demand for the argument comes from evaluating the matching or the expression it selects.
+
+Matching evaluation manages the argument list. The form $y\mathbin{\triangleleft}m$ pushes $y$ onto $A$ and evaluates $m$. A variable
+pattern $x\Rightarrow m$ consumes the first argument $y$ and continues with the capture-avoiding substitution $m[y/x]$. Substitution
+replaces occurrences of $x$ with the heap variable $y$, so it preserves sharing without demanding the argument. A constructor pattern also
+consumes an argument, but first evaluates that variable to expose its outer constructor. Equal constructor names allow matching to continue
+through the corresponding fields and subpatterns, from left to right. Different names produce $\bot$, retaining the heap obtained while
+exposing the constructor.
+
+A return matching selects its expression and applies any arguments left in $A$. Define $\operatorname{app}(A,e)$ by
+\[
+\operatorname{app}([\,],e)=e,
+\qquad
+\operatorname{app}(y:A,e)=\operatorname{app}(A,e\,y).
+\]
+Then $\lceil e\rceil$ returns $\lceil\operatorname{app}(A,e)\rceil$ without changing the heap. The explicit failure matching $\bot$ returns
+failure with an empty argument list. Neither terminal rule evaluates an expression.
+
+Alternatives share the initial argument list, but pass heap updates from the first branch to the second:
+\[
+\frac{\Gamma;L;A;m_1\Downarrow_{\mathrm M}\Delta;\lceil e\rceil}
+     {\Gamma;L;A;(m_1\mid m_2)\Downarrow_{\mathrm M}\Delta;\lceil e\rceil}
+\quad(\mathrm{Alt}_1)
+\]
+\[
+\frac{\Gamma;L;A;m_1\Downarrow_{\mathrm M}\Delta;\bot \qquad
+      \Delta;L;A;m_2\Downarrow_{\mathrm M}\Theta;\mu}
+     {\Gamma;L;A;(m_1\mid m_2)\Downarrow_{\mathrm M}\Theta;\mu}
+\quad(\mathrm{Alt}_2)
+\]
+A successful first branch commits to its expression. A failed first branch restores the original arguments for the second branch, while
+keeping the updated heap $\Delta$. Pattern matching can force computations before discovering a mismatch, and those results must remain
+available to later alternatives.
+
+Local bindings extend the heap before matching continues. For $m\;\mathbf{where}\;\{x_i=e_i\}_{i=1}^n$, choose pairwise distinct fresh
+variables $y_i$ and simultaneously rename each $x_i$ to $y_i$ in both $m$ and all the $e_i$. Writing the renamed forms as $\widehat m$ and
+$\widehat e_i$, evaluation continues with $\widehat m$ in $\Gamma[y_i\mapsto\widehat e_i]_{i=1}^n$. Allocating every binding before
+evaluating the body permits mutual recursion. Like Sestoft's revised let rule, the where rule chooses heap names when it allocates the
+bindings~\cite[Section~2.4]{Sestoft1997}. In Haskelite, the chosen names must avoid all names in the inputs $\Gamma$, $L$, $A$, and the
+whole where matching. We leave the choice abstract here and return to its formalization in Chapter~\ref{chap:formalization}.
+
+We can now follow $\mathit{isShort}$ on a one-element list. Let $m_s$ be its matching from Section~\ref{sec:syntax}, and take
+\[
+\Gamma=\{z\mapsto\lambda\lceil a:t\rceil,\;
+          t\mapsto\lambda\lceil[\,]\rceil,\;
+          a\mapsto e_a\}.
+\]
+The list spine is suspended behind saturated abstractions, and the element $a$ contains an arbitrary computation $e_a$. Matching the first
+alternative against $z$ forces its outer list constructor and updates $z$ to $a:t$. The nested pattern then forces $t$, which evaluates to
+the empty list. That constructor does not match the required second cons, so the first alternative fails. Its final heap is
+\[
+\Delta=\{z\mapsto a:t,\;t\mapsto[\,],\;a\mapsto e_a\}.
+\]
+The second alternative starts with $\Delta$ and the original argument list $[z]$. Its variable pattern accepts $z$ without further demand
+and selects $\mathsf{True}$. Thus
+\[
+\Gamma;\varnothing;[z];m_s\Downarrow_{\mathrm M}\Delta;\lceil\mathsf{True}\rceil,
+\]
+and the enclosing saturated abstraction evaluates to $\mathsf{True}$ in the same final heap. The failed branch has evaluated the list
+spine, but the list element remains untouched. A big-step derivation retains both facts through its premises and heap updates. Haskelite's
+goal is to let students follow such computations step by step. The machine in the next section makes the intermediate evaluation states
+explicit, providing the basis for the steps Haskelite selects to display in its traces.
 
 \section{The small-step machine}
-% Introduce configurations, the two control modes, and continuation frames.
-% Follow the same example through machine transitions and compare it with the
-% big-step derivation. Leave Coq representation choices to the next chapter.
+\label{sec:small-step}
+
+A big-step rule can require several evaluations before reaching its conclusion. During variable evaluation, for example, the evaluator must
+remember to update the heap after obtaining a value. During constructor matching, it must remember which pattern to resume after exposing
+a constructor. The abstract machine stores that pending work in continuation frames, allowing evaluation to proceed one transition at a
+time~\cite[Section~4]{VasconcelosMarques2024}.
+
+A configuration is a triple $(\Gamma,C,S)$ of a heap, a control component, and a return stack. The control component has two forms,
+corresponding to the two big-step judgments:
+\[
+C ::= \mathrm E\,e \mid \mathrm M\,A\,m.
+\]
+The mode $\mathrm E\,e$ evaluates an expression. The mode $\mathrm M\,A\,m$ evaluates a matching with pending arguments $A$. The return
+stack $S$ is a list of continuation frames $\kappa$, with its top at the left:
+\[
+\kappa ::= y \mid !y \mid \$ \mid ?(A,m)
+          \mid @(A,c(p_1,\ldots,p_n)\Rightarrow m).
+\]
+An argument frame $y$ holds an argument for a function still being evaluated. An update frame $!y$ records a heap entry to restore when its
+value is ready. The marker $\$$ records the boundary where a saturated matching must return an expression. An alternative frame $?(A,m)$
+saves a branch to try on failure, together with its original arguments. A pattern frame $@(A,c(p_1,\ldots,p_n)\Rightarrow m)$ saves a
+constructor match while expression evaluation exposes the argument's outer constructor.
+
+The two lists $A$ and $S$ have different roles. The argument list $A$ belongs to the current matching. The return stack $S$ records work
+suspended across evaluations, including saved argument lists for other matchings. Keeping them separate lets the machine evaluate a
+constructor argument without losing either the rest of the current match or the alternatives available if that match fails.
+
+Write $\Longrightarrow$ for one machine transition and $\Longrightarrow^*$ for zero or more transitions. Application and saturation proceed
+as follows:
+\[
+\begin{aligned}
+(\Gamma,\mathrm E\,(e\,y),S)
+  &\Longrightarrow (\Gamma,\mathrm E\,e,y:S), \\
+(\Gamma,\mathrm E\,\lambda m,y:S)
+  &\Longrightarrow (\Gamma,\mathrm E\,\lambda(y\mathbin{\triangleleft}m),S)
+    &&\text{if }\#m>0, \\
+(\Gamma,\mathrm E\,\lambda m,S)
+  &\Longrightarrow (\Gamma,\mathrm M\,[\,]\,m,\$:S)
+    &&\text{if }\#m=0.
+\end{aligned}
+\]
+The first transition suspends the argument while evaluating the function. Once a positive-arity abstraction is available, the second
+transition supplies that argument. A saturated abstraction switches to matching mode and pushes the return marker. The arity conditions
+separate function values from matchings ready to run, just as in the big-step semantics.
+
+In Sestoft's first machine, the update marker records the part of the variable rule that still has to run after the premise returns a
+value~\cite[Section~3.1]{Sestoft1997}. Haskelite's update frame plays the same role. The big-step variable rule splits into two transitions:
+\[
+\begin{aligned}
+(\Gamma[y\mapsto e],\mathrm E\,y,S)
+  &\Longrightarrow (\Gamma,\mathrm E\,e,!y:S), \\
+(\Delta,\mathrm E\,w,!y:S)
+  &\Longrightarrow (\Delta[y\mapsto w],\mathrm E\,w,S).
+\end{aligned}
+\]
+Here $\Gamma$ does not contain $y$, and the second transition requires $w$ to be in weak-head normal form. The first transition removes
+the heap entry and leaves an update frame. Evaluation can then take as many transitions as needed before the second transition restores
+the entry. The names in update frames account for the variables tracked by $L$ in a big-step judgment. Fresh allocation must avoid those
+names even while their heap entries are absent.
+
+In matching mode, argument supply pushes a variable onto $A$, and a variable pattern consumes it through substitution:
+\[
+\begin{aligned}
+(\Gamma,\mathrm M\,A\,(y\mathbin{\triangleleft}m),S)
+  &\Longrightarrow (\Gamma,\mathrm M\,(y:A)\,m,S), \\
+(\Gamma,\mathrm M\,(y:A)\,(x\Rightarrow m),S)
+  &\Longrightarrow (\Gamma,\mathrm M\,A\,m[y/x],S).
+\end{aligned}
+\]
+A constructor pattern instead suspends matching and demands its argument:
+\[
+\begin{aligned}
+& (\Gamma,\mathrm M\,(y:A)\,(c(p_1,\ldots,p_n)\Rightarrow m),S) \\
+&\qquad\Longrightarrow
+  (\Gamma,\mathrm E\,y,@(A,c(p_1,\ldots,p_n)\Rightarrow m):S).
+\end{aligned}
+\]
+When expression evaluation produces a constructor, the pattern frame resumes the comparisom. Equal constructor names and corresponding
+field counts replace the frame with successive supplies and matches for the fields, from left to right. A different constructor name
+produces $\mathrm M\,[\,]\,\bot$ and removes the pattern frame. The heap is preserved in either case, including updates made while forcing
+the argument.
+
+Alternatives save their second branch on the return stack:
+\[
+\begin{aligned}
+(\Gamma,\mathrm M\,A\,(m_1\mid m_2),S)
+  &\Longrightarrow (\Gamma,\mathrm M\,A\,m_1,?(A,m_2):S), \\
+(\Delta,\mathrm M\,A'\,\bot,?(A,m_2):S)
+  &\Longrightarrow (\Delta,\mathrm M\,A\,m_2,S).
+\end{aligned}
+\]
+Failure retrieves the saved arguments and branch without restoring an earlier heap. Success removes the saved alternative instead. More
+precisely, a return matching first folds any remaining arguments into its expression using $\operatorname{app}$ from
+Section~\ref{sec:big-step}. With an empty argument list, it discards alternative frames until it reaches the return marker:
+\[
+\begin{aligned}
+(\Gamma,\mathrm M\,[\,]\,\lceil e\rceil,?(A,m):S)
+  &\Longrightarrow (\Gamma,\mathrm M\,[\,]\,\lceil e\rceil,S), \\
+(\Gamma,\mathrm M\,[\,]\,\lceil e\rceil,\$:S)
+  &\Longrightarrow (\Gamma,\mathrm E\,e,S).
+\end{aligned}
+\]
+No transition carries a failure past $\$$. Exhausting the alternatives of a saturated abstraction therefore leaves the machine stuck,
+consistent with the absence of a successful big-step expression evaluation. Local bindings require no additional frame. The machine
+allocates their renamed right-hand sides in the heap and continues with the renamed matching, using the same allocation operation as the
+big-step semantics.
+
+Return to the one-element list from Section~\ref{sec:big-step}. Write $m_s=m_1\mid m_2$, where
+\[
+m_1=(x:(y:ys))\Rightarrow\lceil\mathsf{False}\rceil,
+\qquad
+m_2=ys\Rightarrow\lceil\mathsf{True}\rceil.
+\]
+Starting from $(\Gamma,\mathrm E\,\lambda(z\mathbin{\triangleleft}m_s),[\,])$, the machine enters matching mode, supplies $z$, and saves
+$m_2$ before trying $m_1$. Let
+\[
+S_0=?([z],m_2):\$:[\,].
+\]
+Forcing $z$ pushes an update frame above the suspended outer pattern match. Once $z$ evaluates to $a:t$, the machine updates its heap
+entry, resumes matching, and binds $x$ to $a$ without evaluating the element. It then demands $t$ to test the nested cons pattern. At that
+point, the heap is $\Gamma_1=\Gamma[z\mapsto a:t]$ and the pending pattern frame is
+\[
+K_t=@([\,],(y:ys)\Rightarrow\lceil\mathsf{False}\rceil).
+\]
+The rest of the computation is
+\[
+\begin{aligned}
+(\Gamma_1,\mathrm E\,t,K_t:S_0)
+  &\Longrightarrow^* (\Delta,\mathrm E\,[\,],K_t:S_0) \\
+  &\Longrightarrow (\Delta,\mathrm M\,[\,]\,\bot,S_0) \\
+  &\Longrightarrow (\Delta,\mathrm M\,[z]\,m_2,\$:[\,]) \\
+  &\Longrightarrow (\Delta,\mathrm M\,[\,]\,\lceil\mathsf{True}\rceil,\$:[\,]) \\
+  &\Longrightarrow (\Delta,\mathrm E\,\mathsf{True},[\,]).
+\end{aligned}
+\]
+The initial sequence evaluates the suspended empty list and updates $t$. The constructor mismatch then exposes the saved alternative,
+which accepts $z$ and returns $\mathsf{True}$. The final heap $\Delta$ is exactly the heap obtained by the big-step derivation. The return
+stack shows where the two descriptions differ in form: each frame records work that the big-step rule leaves implicit between premises.
+
+For a closed expression, successful machine evaluation starts with an empty heap and stack and ends in expression mode with a weak-head
+normal form and an empty stack. Haskelite builds its visible traces from selected transitions, including primitive operations and the
+return from a matching to expression mode~\cite[Section~5.2]{VasconcelosMarques2024}. Argument handling, heap updates, and pattern frames
+support those steps without appearing as separate source-level explanations. The correspondence question is whether the machine and the
+big-step judgments agree on results and final heaps. Establishing that agreement will require us to track how an evaluation uses its
+surrounding stack, which is the subject of the later chapters.
